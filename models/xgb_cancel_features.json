@@ -1,0 +1,45 @@
+{
+  "features": [
+    "country",
+    "plan_type",
+    "monthly_price",
+    "price_before_rise",
+    "tenure_months",
+    "days_since_last_listen",
+    "listening_minutes_30d",
+    "listening_minutes_31_60d",
+    "listening_minutes_61_90d",
+    "sessions_30d",
+    "active_days_30d",
+    "skip_rate_30d",
+    "playlists_created_90d",
+    "offline_downloads_30d",
+    "devices_used_30d",
+    "payment_method",
+    "payment_failures_90d",
+    "support_contacts_90d",
+    "price_rise_email_opened"
+  ],
+  "categories": {
+    "country": [
+      "Brazil",
+      "Germany",
+      "Sweden",
+      "UK",
+      "US"
+    ],
+    "plan_type": [
+      "Duo",
+      "Family",
+      "Individual",
+      "Student"
+    ],
+    "payment_method": [
+      "apple_pay",
+      "credit_card",
+      "debit_card",
+      "google_pay",
+      "paypal"
+    ]
+  }
+}
