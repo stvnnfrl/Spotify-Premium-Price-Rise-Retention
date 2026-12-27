@@ -9,8 +9,9 @@ This repository contains the raw extract, the cleaning workflow and the cancella
 - `notebooks/01_clean_and_rank_premium_retention.ipynb`: cleaning workflow and single-column AUC ranking.
 - `notebooks/02_cancel_model.ipynb`: XGBoost cancellation model, Optuna tuning, scores and SHAP reasons.
 - `models/xgb_cancel.json`: fitted model. `models/xgb_cancel_features.json`: feature order and category levels.
-- `notebooks/03_offer_list.ipynb`: offer list and Oct/Nov gain.
+- `notebooks/03_offer_list.ipynb`: offer list and gain.
 - `reports/offer_list.csv`: ten-column import file.
+- `reports/cancel_model_scores.csv`: risk scores and reasons used by notebook 03.
 - `reports/offer_list_report.md`: gain and spec checks.
 - `reports/univariate_auc_ranking.csv`: one-column-at-a-time AUC results.
 - `reports/cancel_model_decision_note.md`: results, recommendation and limits.
@@ -27,7 +28,7 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Run notebooks 01, 02 and 03 in that order. Notebook 01 rewrites the clean CSV and AUC ranking; notebook 02 writes the model, metrics and decision note; a temporary `reports/cancel_model_scores.csv`. Notebook 03 writes the offer list and report, then deletes the temporary file; run notebook 02 again before re-running 03.
+Run notebooks 01, 02 and 03 in that order. Notebook 01 rewrites the clean CSV and AUC ranking; notebook 02 writes the model, metrics, decision note and `reports/cancel_model_scores.csv`. Notebook 03 writes the offer list and report.
 
 ## Cleaning rules
 
@@ -51,6 +52,8 @@ Run notebooks 01, 02 and 03 in that order. Notebook 01 rewrites the clean CSV an
 
 ## Offer list
 
-- Population: October and November scored rows, ranked by score; top 5,000 requested.
-- Gain: cancellers caught (`cancel = 1`), random catch and lift.
-- `offer_code` and `discount_spend_usd` are blank until the import spec values are supplied.
+- Population: all scored rows from the August to November snapshots, ranked by score. 5,000 requested; the sample has fewer.
+- Offer: `HALF_PRICE_3M`, $18.00 per subscriber.
+- Gain: top 500 for each snapshot and for all snapshots; cancellers caught (`cancel = 1`), random catch and lift.
+- Production requires November 1 predictions from the full subscriber base.
+- Prompt: `docs/offer_list_brief.md`.
