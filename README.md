@@ -9,8 +9,12 @@ This repository contains the raw extract, the cleaning workflow and the cancella
 - `notebooks/01_clean_and_rank_premium_retention.ipynb`: cleaning workflow and single-column AUC ranking.
 - `notebooks/02_cancel_model.ipynb`: XGBoost cancellation model, Optuna tuning, scores and SHAP reasons.
 - `models/xgb_cancel.json`: fitted model. `models/xgb_cancel_features.json`: feature order and category levels.
+- `notebooks/03_offer_list.ipynb`: offer list and Oct/Nov gain.
+- `reports/offer_list.csv`: ten-column import file.
+- `reports/offer_list_report.md`: gain and spec checks.
 - `reports/univariate_auc_ranking.csv`: one-column-at-a-time AUC results.
 - `reports/cancel_model_decision_note.md`: results, recommendation and limits.
+- `reports/cancel_model_metrics.json`: validation and held-out AUC, parameters.
 - `docs/retention_data_preparation_brief.md`: prompt for the cleaning stage.
 - `docs/cancel_model_brief.md`: prompt for the modeling stage.
 
@@ -23,7 +27,7 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Run notebook 01, then notebook 02. Notebook 01 rewrites the clean CSV and AUC ranking; notebook 02 writes the model, metrics and decision note; scores are kept in the `scores` table inside the notebook.
+Run notebooks 01, 02 and 03 in that order. Notebook 01 rewrites the clean CSV and AUC ranking; notebook 02 writes the model, metrics and decision note; a temporary `reports/cancel_model_scores.csv`. Notebook 03 writes the offer list and report, then deletes the temporary file; run notebook 02 again before re-running 03.
 
 ## Cleaning rules
 
@@ -44,3 +48,9 @@ Run notebook 01, then notebook 02. Notebook 01 rewrites the clean CSV and AUC ra
 - SHAP reasons: the three largest effects by absolute value, marked as raising or lowering risk (log-odds).
 
 **Leakage warning:** `cancel` is an exact copy of the target in the clean table and `cancelled_at_renewal` is the target. Neither may be used as a feature.
+
+## Offer list
+
+- Population: October and November scored rows, ranked by score; top 5,000 requested.
+- Gain: cancellers caught (`cancel = 1`), random catch and lift.
+- `offer_code` and `discount_spend_usd` are blank until the import spec values are supplied.

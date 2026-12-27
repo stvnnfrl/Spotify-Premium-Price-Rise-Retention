@@ -7,3 +7,6 @@ __pycache__/
 
 # Environment variables
 .env
+
+# Report csv
+reports/cancel_model_scores.csv
