@@ -46,7 +46,9 @@ COPY_LEADS = {
     "SUPPORT-FOLLOWUP": "Follow-up on your recent support contact, with the half-price offer",
     "GENERAL": "Standard half-price offer copy",
 }
-SHOWN = ["subscriber_id", "risk_rank", "cancel_risk_score",
+
+HIGH_SHARE, MEDIUM_SHARE = 0.10, 0.40
+SHOWN = ["subscriber_id", "risk_rank", "cancel_risk_score", "risk_tier",
          "reason_1", "variant_1", "reason_2", "variant_2", "reason_3", "variant_3",
          "plan_type", "country", "offer_code", "discount_spend_usd"]
 
@@ -59,6 +61,7 @@ COLUMN_CONFIG = {
         max_value=1.0,
         format="%.4f",
     ),
+    "risk_tier": st.column_config.TextColumn("Risk tier"),
     "reason_1": st.column_config.TextColumn("Reason 1"),
     "variant_1": st.column_config.TextColumn("Variant 1"),
     "reason_2": st.column_config.TextColumn("Reason 2"),
@@ -80,6 +83,12 @@ def load(path: str, modified: float) -> pd.DataFrame:
     if missing:
         raise ValueError(f"missing columns: {', '.join(missing)}")
     df = df[FIELDS].sort_values("risk_rank", kind="stable").reset_index(drop=True)
+
+    share = df["risk_rank"].rank(method="first") / len(df)
+    df["risk_tier"] = "Lower"
+    df.loc[share <= MEDIUM_SHARE, "risk_tier"] = "Medium"
+    df.loc[share <= HIGH_SHARE, "risk_tier"] = "High"
+
     for i in (1, 2, 3):
         raw = df[f"reason_{i}"]
         df[f"variant_{i}"] = raw.map(
@@ -239,6 +248,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+st.caption("Risk tier is the position on this list: High is the top 10%, Medium the next 30%, "
+           "Lower the rest. High does not mean certain to cancel.")
 query = st.text_input("Search by subscriber ID", placeholder="SUB-104372").strip().upper()
 if query:
     if not re.fullmatch(r"SUB-[0-9]{6}", query):
