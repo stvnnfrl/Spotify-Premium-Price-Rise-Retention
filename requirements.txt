@@ -5,3 +5,4 @@ ipykernel>=6.25
 jupyter>=1.0
 xgboost>=2.0
 optuna>=3.5
+streamlit>=1.30

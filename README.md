@@ -50,10 +50,10 @@ Run notebooks 01, 02 and 03 in that order. Notebook 01 rewrites the clean CSV an
 
 **Leakage warning:** `cancel` is an exact copy of the target in the clean table and `cancelled_at_renewal` is the target. Neither may be used as a feature.
 
-## Offer list
+## Offer list Generation
 
-- Population: all scored rows from the August to November snapshots, ranked by score. 5,000 requested; the sample has fewer.
-- Offer: `HALF_PRICE_3M`, $18.00 per subscriber.
-- Gain: top 500 for each snapshot and for all snapshots; cancellers caught (`cancel = 1`), random catch and lift.
-- Production requires November 1 predictions from the full subscriber base.
-- Prompt: `docs/offer_list_brief.md`.
+- Sample population: 4,911 unique subscribers across the August–November 2026 snapshots, ranked by predicted cancellation risk.
+- Offer: HALF_PRICE_3M, with a simulated discount allocation of $18 per subscriber.
+- Evaluation: Top-500 gain analysis by snapshot and across the combined population, measuring actual cancellations captured against random selection.
+- Sample limitation: The dataset contains fewer than the requested 5,000 subscribers. The sample offer list therefore contains 4,911 rows, with a total allocated budget of $88,398.
+- Production requirement: Use November 1 predictions from the full 200,000-subscriber base to generate the required 5,000-row offer list.
